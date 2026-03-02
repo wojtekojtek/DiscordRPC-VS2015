@@ -23,7 +23,6 @@ using Microsoft.Win32;
 using EnvDTE;
 using EnvDTE80;
 using Newtonsoft.Json.Linq;
-using DiscordRPC;
 
 namespace DiscordRichPresence
 {

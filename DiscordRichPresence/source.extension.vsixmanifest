@@ -1,7 +1,7 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
 <PackageManifest Version="2.0.0" xmlns="http://schemas.microsoft.com/developer/vsx-schema/2011" xmlns:d="http://schemas.microsoft.com/developer/vsx-schema-design/2011">
   <Metadata>
-    <Identity Id="DiscordRichPresence.wojtekojtek.19f9d629-82b8-40b0-b65c-d60eb6a14270" Version="1.4" Language="en-US" Publisher="wojtekojtek" />
+    <Identity Id="DiscordRichPresence.wojtekojtek.19f9d629-82b8-40b0-b65c-d60eb6a14270" Version="1.5" Language="en-US" Publisher="wojtekojtek" />
     <DisplayName>DiscordRichPresence</DisplayName>
     <Description xml:space="preserve">Visual Studio Discord Rich Presence Client</Description>
     <Icon>icon.png</Icon>
