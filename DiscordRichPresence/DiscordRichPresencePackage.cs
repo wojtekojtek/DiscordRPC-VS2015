@@ -62,6 +62,8 @@ namespace DiscordRichPresence
         private System.Timers.Timer updateTimer;
         private long _startTimestamp;
         private NamedPipeClientStream _pipe;
+        private string _lastJson;
+
         private DiscordRichPresenceOptions Options => (DiscordRichPresenceOptions)GetDialogPage(typeof(DiscordRichPresenceOptions));
 
         /// <summary>
@@ -136,21 +138,27 @@ namespace DiscordRichPresence
                         json = "{\"cmd\":\"SET_ACTIVITY\",\"args\":{\"pid\":" + pid + ",\"activity\":{\"details\":\"Idling\",\"timestamps\":{\"start\":" + _startTimestamp + "},\"assets\":{\"large_image\":\"vs2015\",\"large_text\":\"Visual Studio 2015\"}}},\"nonce\":\"1\"}";
                     }
 
+                    if (json == _lastJson) return;
+                    _lastJson = json;
                     try
                     {
                         if (_pipe == null || !_pipe.IsConnected)
                         {
+                            _pipe?.Dispose();
                             _pipe = new NamedPipeClientStream(".", "discord-ipc-0", PipeDirection.InOut);
                             _pipe.Connect(1000);
                             SendIpcMessage(_pipe, 0, "{\"v\":1,\"client_id\":\"" + Options.ClientId + "\"}");
-                            byte[] ack = new byte[8];
-                            _pipe.Read(ack, 0, 8);
+                            byte[] handshakeBuf = new byte[4096];
+                            _pipe.Read(handshakeBuf, 0, handshakeBuf.Length);
                         }
 
                         SendIpcMessage(_pipe, 1, json);
+                        byte[] responseBuf = new byte[4096];
+                        if (_pipe.CanRead) _pipe.Read(responseBuf, 0, responseBuf.Length);
                     }
-                    catch
+                    catch (Exception)
                     {
+                        _pipe?.Dispose();
                         _pipe = null;
                     }
                 }
